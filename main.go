@@ -63,6 +63,8 @@ func main() {
 		store = cookie.NewStore([]byte(common.SessionSecret))
 	}
 	store.Options(sessions.Options{
+		Path:     "/",
+		MaxAge:   86400 * 30,
 		HttpOnly: true,
 	})
 	server.Use(sessions.Sessions("session", store))
